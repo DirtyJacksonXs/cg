@@ -2,7 +2,6 @@
   const pages = [...document.querySelectorAll(".page")];
   const previous = document.querySelector(".previous");
   const next = document.querySelector(".next");
-  const counter = document.querySelector(".page-count");
   let current = 0;
   let touchStartX = 0;
 
@@ -15,7 +14,6 @@
     });
     previous.disabled = current === 0;
     next.disabled = current === pages.length - 1;
-    counter.textContent = (current + 1) + " / " + pages.length;
   }
 
   previous.addEventListener("click", () => showPage(current - 1));
