@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#9f3027">
+  <title>Un libro para ti</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="book" aria-label="Libro interactivo">
+    <section class="page cover active" data-page="0" aria-label="Portada">
+      <div class="snow"></div>
+      <div class="cover-frame">
+        <div class="holly holly-top">✦ ❧ ✦</div>
+        <div class="cover-label"><span class="cover-small">A LITTLE BOOK</span><span class="cover-title">Merry<br>Christmas</span><span class="cover-flourish">❧</span></div>
+        <div class="holly holly-bottom">❧ ✦ ❧</div>
+      </div>
+    </section>
+
+    <section class="page letter-page" data-page="1" aria-label="Página de carta">
+      <div class="garland"></div>
+      <div class="letter-layout">
+        <div class="writing-lines"><div class="placeholder-text"></div></div>
+        <aside class="photo-ribbon">
+          <div class="photo-slot"><span>FOTO</span></div>
+          <div class="photo-slot"><span>FOTO</span></div>
+          <div class="photo-slot"><span>FOTO</span></div>
+          <div class="photo-decoration">♡</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page collage-page" data-page="2" aria-label="Página de fotografías">
+      <div class="collage-frame">
+        <div class="landscape-slot"><span>FOTOGRAFÍA</span></div>
+        <div class="small-photo-slot"><span>FOTO</span></div>
+        <div class="corner-decoration">❄</div>
+        <div class="character-decoration">✦</div>
+      </div>
+      <div class="collage-caption"></div>
+    </section>
+
+    <section class="page ruled-page" data-page="3" aria-label="Página para escribir">
+      <div class="ruled-sheet"></div>
+      <div class="bottom-garland"></div>
+    </section>
+
+    <section class="page memory-page" data-page="4" aria-label="Página de recuerdo">
+      <div class="memory-paper"><div class="paper-pin"></div><div class="memory-placeholder"></div></div>
+      <div class="tree-decoration">✦</div>
+      <div class="console-decoration"><div class="console-screen"></div><span class="console-buttons">● ●</span></div>
+    </section>
+  </main>
+
+  <nav class="page-controls" aria-label="Navegación del libro">
+    <button class="nav-button previous" type="button" aria-label="Página anterior" disabled>‹</button>
+    <span class="page-count" aria-live="polite">1 / 5</span>
+    <button class="nav-button next" type="button" aria-label="Página siguiente">›</button>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>
