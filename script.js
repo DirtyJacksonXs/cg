@@ -3,24 +3,59 @@
   const previous = document.querySelector(".previous");
   const next = document.querySelector(".next");
   let current = 0;
+  let busy = false;
   let touchStartX = 0;
+  const duration = 860;
 
-  function showPage(index) {
-    current = Math.max(0, Math.min(pages.length - 1, index));
-    pages.forEach((page, i) => {
-      const active = i === current;
-      page.classList.toggle("active", active);
-      page.setAttribute("aria-hidden", String(!active));
-    });
-    previous.disabled = current === 0;
-    next.disabled = current === pages.length - 1;
+  function syncControls() {
+    previous.disabled = current === 0 || busy;
+    next.disabled = current === pages.length - 1 || busy;
   }
 
-  previous.addEventListener("click", () => showPage(current - 1));
-  next.addEventListener("click", () => showPage(current + 1));
+  function settle() {
+    pages.forEach((page, i) => {
+      page.classList.remove("active", "underlay", "turning", "backwards");
+      page.setAttribute("aria-hidden", "true");
+      page.style.zIndex = "";
+    });
+    pages[current].classList.add("active");
+    pages[current].setAttribute("aria-hidden", "false");
+    syncControls();
+    busy = false;
+  }
+
+  function turn(direction) {
+    if (busy) return;
+    const target = current + direction;
+    if (target < 0 || target >= pages.length) return;
+    busy = true;
+    const outgoing = pages[current];
+    const incoming = pages[target];
+
+    incoming.classList.add("underlay");
+    incoming.setAttribute("aria-hidden", "false");
+    outgoing.classList.add("turning");
+    outgoing.classList.toggle("backwards", direction < 0);
+    outgoing.style.zIndex = "3";
+    incoming.style.zIndex = "2";
+    syncControls();
+
+    const finish = () => {
+      outgoing.removeEventListener("animationend", finish);
+      current = target;
+      settle();
+    };
+    outgoing.addEventListener("animationend", finish, { once: true });
+    window.setTimeout(() => {
+      if (busy) finish();
+    }, duration + 80);
+  }
+
+  previous.addEventListener("click", () => turn(-1));
+  next.addEventListener("click", () => turn(1));
   document.addEventListener("keydown", event => {
-    if (event.key === "ArrowRight" || event.key === "PageDown") showPage(current + 1);
-    if (event.key === "ArrowLeft" || event.key === "PageUp") showPage(current - 1);
+    if (event.key === "ArrowRight" || event.key === "PageDown") turn(1);
+    if (event.key === "ArrowLeft" || event.key === "PageUp") turn(-1);
   });
 
   document.addEventListener("touchstart", event => {
@@ -28,8 +63,12 @@
   }, { passive: true });
   document.addEventListener("touchend", event => {
     const delta = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(delta) > 55) showPage(current + (delta < 0 ? 1 : -1));
+    if (Math.abs(delta) > 55) turn(delta < 0 ? 1 : -1);
   }, { passive: true });
 
-  showPage(0);
+  pages.forEach((page, i) => {
+    page.setAttribute("aria-hidden", String(i !== 0));
+  });
+  pages[0].classList.add("active");
+  syncControls();
 })();
