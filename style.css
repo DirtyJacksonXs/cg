@@ -41,3 +41,8 @@ body{background:#67201c;font-family:Georgia,"Times New Roman",serif}
 @media(orientation:landscape) and (min-width:700px){.letter-sheet{inset:8% 12% 7%;padding:1.8% 4%}.letter-copy{font-size:clamp(14px,1.35vw,18px);line-height:1.43}.letter-heading{margin-bottom:1em}}
 @media(max-width:600px){.cover-frame{width:91vw;height:88vw}.cover-label{width:87%;height:88%;padding:7% 8%}.cover-label h1{font-size:clamp(23px,6.3vw,34px);line-height:1.2}.cover-small{font-size:9px;margin-bottom:12px}.cover-dedication{font-size:clamp(23px,6vw,32px);margin-top:12px}.letter-sheet{inset:8% 4% 8%;padding:4% 5% 3%;border-left-width:5px;overflow:auto;scrollbar-width:none}.letter-sheet::-webkit-scrollbar{display:none}.garland{height:6%}.letter-heading{font-size:20px;margin-bottom:.9em}.letter-copy{font-size:clamp(13px,3.55vw,15px);line-height:1.43;text-align:left}.letter-copy p{margin-bottom:.72em}.letter-footer{position:static;margin-top:8px}.page-controls{bottom:max(8px,env(safe-area-inset-bottom));gap:8px}.nav-button{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.page.turning,.page.turning:after{animation-duration:1ms}}
+
+/* Hoja limpia: eliminar cualquier pauta o línea de escritura */
+.letter-sheet,.letter-copy,.letter-copy p{background-image:none!important;background-color:transparent}
+.letter-sheet:before,.letter-sheet:after,.letter-copy:before,.letter-copy:after{content:none!important;display:none!important}
+.letter-sheet{border-top:0!important;border-bottom:0!important}
